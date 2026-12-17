@@ -12,6 +12,7 @@ import { duracaoEmTexto } from "@/lib/pacotes-mentoria";
 import { faturacaoPorBolsa, faturacaoPorCurso, faturacaoPorDocumento } from "@/lib/faturacao";
 import { MomenuService, type MomenuProduct } from "@/lib/momenu.service";
 import { io } from "@/server";
+import { PushService } from "@/lib/push-service";
 
 export const VALOR_MINIMO_MOMENU = 100;
 export const metodoPagamentoSchema = z.enum(["reference", "momenu-mcx"]);
@@ -58,7 +59,12 @@ type Notificacao = {
   conteudo: string;
   tipo: "SUCESSO" | "ERRO" | "INFO" | "PAGAMENTO";
   link: string;
+  /** Ícone do push; os pagamentos levam o logo do Multicaixa Express. */
+  icone?: string;
 };
+
+/** Servido pelo frontend (public/icons). */
+export const ICONE_MULTICAIXA = "/icons/multicaixa-express.png";
 
 export async function notificar(n: Notificacao) {
   try {
@@ -80,6 +86,14 @@ export async function notificar(n: Notificacao) {
       link: n.link,
       visualizada: false,
       created_at: new Date().toISOString(),
+    });
+    // Push no telemóvel/computador, mesmo com a app fechada.
+    await PushService.enviarParaUtilizadores([n.usuarioId], {
+      title: n.titulo,
+      body: n.conteudo,
+      url: n.link,
+      tag: `pagamento-${crypto.randomUUID()}`,
+      icon: n.icone,
     });
   } catch (error) {
     // O pagamento já ficou registado: uma notificação falhada não o pode reverter.
@@ -275,14 +289,30 @@ const SERVICOS_PAGOS: Record<string, string> = {
 
 const emKwanzas = (valor: number) => `${valor.toLocaleString("pt-PT")} Kz`;
 
-/** Avisa quem criou a bolsa ou o curso do valor recebido e do total acumulado. */
-async function notificarDono(pagamento: PagamentoMomenu) {
-  // A análise é um serviço da plataforma: não tem dono a quem avisar.
-  if (pagamento.tipo === "ANALISE") return;
+/** Pago pelo Multicaixa Express ou por referência; o cupão de 100% não passa pelo Multicaixa. */
+const iconePagamento = (pagamento: PagamentoMomenu) =>
+  pagamento.metodo === METODO_CUPOM ? undefined : ICONE_MULTICAIXA;
+
+const LINK_ADMIN: Record<string, string> = {
+  CURSO: "/admin/cursos/pagamentos",
+  BOLSA: "/admin/inscricoes",
+  MENTORIA: "/admin/mentoria",
+  DOCUMENTO: "/admin",
+  ANALISE: "/admin/analise-documento",
+};
+
+/**
+ * Avisa o mentor (quem criou a bolsa, o curso ou o documento) e todos os administradores
+ * de um pagamento confirmado, na app e por push, com o logo do Multicaixa Express.
+ */
+async function notificarVenda(pagamento: PagamentoMomenu) {
   try {
     let venda: { donoId: string | null; descricao: string; total: number; tipo: string; link: string } | null = null;
 
-    if (pagamento.tipo === "CURSO") {
+    if (pagamento.tipo === "ANALISE") {
+      // Serviço da plataforma: não tem mentor, só os administradores são avisados.
+      venda = { donoId: null, descricao: "Análise de documento paga", total: 0, tipo: "", link: "" };
+    } else if (pagamento.tipo === "CURSO") {
       const alvo = await prisma.cursoPagamento.findUnique({
         where: { id: pagamento.alvoId },
         select: { curso: { select: { id: true, titulo: true, criadoPorId: true } } },
@@ -341,18 +371,42 @@ async function notificarDono(pagamento: PagamentoMomenu) {
       }
     }
 
-    if (!venda?.donoId) return;
+    if (!venda) return;
+    const titulo = `Pagamento recebido: +${emKwanzas(pagamento.valor)}`;
+    const icone = iconePagamento(pagamento);
 
-    await notificar({
-      usuarioId: venda.donoId,
-      titulo: `Pagamento recebido: +${emKwanzas(pagamento.valor)}`,
-      conteudo: `${venda.descricao}. ${venda.tipo} já faturou ${emKwanzas(venda.total)}.`,
-      tipo: "PAGAMENTO",
-      link: venda.link,
+    if (venda.donoId) {
+      await notificar({
+        usuarioId: venda.donoId,
+        titulo,
+        conteudo: `${venda.descricao}. ${venda.tipo} já faturou ${emKwanzas(venda.total)}.`,
+        tipo: "PAGAMENTO",
+        link: venda.link,
+        icone,
+      });
+    }
+
+    const comprador = pagamento.usuarioId
+      ? await prisma.user.findUnique({ where: { id: pagamento.usuarioId }, select: { nome: true } })
+      : null;
+    const admins = await prisma.user.findMany({
+      // O mentor que também é administrador já recebeu o aviso acima.
+      where: { role: "ADMIN", estado_conta: "ACTIVA", ...(venda.donoId && { id: { not: venda.donoId } }) },
+      select: { id: true },
     });
+    for (const admin of admins) {
+      await notificar({
+        usuarioId: admin.id,
+        titulo,
+        conteudo: `${venda.descricao}${comprador?.nome ? ` por ${comprador.nome}` : ""}.`,
+        tipo: "PAGAMENTO",
+        link: LINK_ADMIN[pagamento.tipo] ?? "/admin",
+        icone,
+      });
+    }
   } catch (error) {
     // O pagamento já ficou registado: este aviso não o pode reverter.
-    console.error("[momenu] falha ao notificar o dono do item", error);
+    console.error("[momenu] falha ao notificar o mentor e os administradores", error);
   }
 }
 
@@ -392,10 +446,15 @@ export async function confirmarPagamento(
     };
   });
 
-  if (resultado.notificacao) await notificar(resultado.notificacao);
+  if (resultado.notificacao) {
+    await notificar({
+      ...resultado.notificacao,
+      icone: resultado.pagamento ? iconePagamento(resultado.pagamento) : undefined,
+    });
+  }
   if (resultado.avisoAfiliado) await notificar(resultado.avisoAfiliado);
   // Depois da transação, para o total já incluir este pagamento.
-  if (resultado.pagamento) await notificarDono(resultado.pagamento);
+  if (resultado.pagamento && resultado.notificacao) await notificarVenda(resultado.pagamento);
   if (resultado.pagamento?.usuarioId && resultado.notificacao) {
     await marcarLeadConvertido(resultado.pagamento.usuarioId, `Pagamento confirmado: ${resultado.pagamento.valor.toLocaleString("pt-PT")} Kz.`);
   }

@@ -15,6 +15,8 @@ export type PushPayload = {
   tag: string;
   /** Mantém a notificação no ecrã até o utilizador reagir. */
   destaque?: boolean;
+  /** Ícone da notificação (caminho do frontend); sem ele, o ícone da app. */
+  icon?: string;
 };
 
 export class PushService {
@@ -25,6 +27,17 @@ export class PushService {
     });
 
     await PushService.entregar(userId, user?.pushSubscription, { title, body, url, tag: 'community-message' });
+  }
+
+  /** Envia o mesmo push a vários utilizadores; quem não ativou as notificações é ignorado. */
+  static async enviarParaUtilizadores(userIds: string[], payload: PushPayload) {
+    const ids = [...new Set(userIds)];
+    if (ids.length === 0) return;
+    const utilizadores = await prisma.user.findMany({
+      where: { id: { in: ids }, pushSubscription: { not: null } },
+      select: { id: true, pushSubscription: true },
+    });
+    await Promise.all(utilizadores.map((u) => PushService.entregar(u.id, u.pushSubscription, payload)));
   }
 
   static async entregar(userId: string, subscricao: string | null | undefined, payload: PushPayload) {
