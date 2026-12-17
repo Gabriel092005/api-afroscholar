@@ -37,6 +37,7 @@ export type AulaSumAggregateOutputType = {
 export type AulaMinAggregateOutputType = {
   id: string | null
   cursoId: string | null
+  moduloId: string | null
   titulo: string | null
   tipo: $Enums.AulaTipo | null
   duracao: string | null
@@ -51,6 +52,7 @@ export type AulaMinAggregateOutputType = {
 export type AulaMaxAggregateOutputType = {
   id: string | null
   cursoId: string | null
+  moduloId: string | null
   titulo: string | null
   tipo: $Enums.AulaTipo | null
   duracao: string | null
@@ -65,6 +67,7 @@ export type AulaMaxAggregateOutputType = {
 export type AulaCountAggregateOutputType = {
   id: number
   cursoId: number
+  moduloId: number
   titulo: number
   tipo: number
   duracao: number
@@ -89,6 +92,7 @@ export type AulaSumAggregateInputType = {
 export type AulaMinAggregateInputType = {
   id?: true
   cursoId?: true
+  moduloId?: true
   titulo?: true
   tipo?: true
   duracao?: true
@@ -103,6 +107,7 @@ export type AulaMinAggregateInputType = {
 export type AulaMaxAggregateInputType = {
   id?: true
   cursoId?: true
+  moduloId?: true
   titulo?: true
   tipo?: true
   duracao?: true
@@ -117,6 +122,7 @@ export type AulaMaxAggregateInputType = {
 export type AulaCountAggregateInputType = {
   id?: true
   cursoId?: true
+  moduloId?: true
   titulo?: true
   tipo?: true
   duracao?: true
@@ -218,6 +224,7 @@ export type AulaGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type AulaGroupByOutputType = {
   id: string
   cursoId: string
+  moduloId: string | null
   titulo: string
   tipo: $Enums.AulaTipo
   duracao: string | null
@@ -255,6 +262,7 @@ export type AulaWhereInput = {
   NOT?: Prisma.AulaWhereInput | Prisma.AulaWhereInput[]
   id?: Prisma.StringFilter<"Aula"> | string
   cursoId?: Prisma.StringFilter<"Aula"> | string
+  moduloId?: Prisma.StringNullableFilter<"Aula"> | string | null
   titulo?: Prisma.StringFilter<"Aula"> | string
   tipo?: Prisma.EnumAulaTipoFilter<"Aula"> | $Enums.AulaTipo
   duracao?: Prisma.StringNullableFilter<"Aula"> | string | null
@@ -265,11 +273,13 @@ export type AulaWhereInput = {
   pdfUrl?: Prisma.StringNullableFilter<"Aula"> | string | null
   created_at?: Prisma.DateTimeFilter<"Aula"> | Date | string
   curso?: Prisma.XOR<Prisma.CursoScalarRelationFilter, Prisma.CursoWhereInput>
+  modulo?: Prisma.XOR<Prisma.ModuloNullableScalarRelationFilter, Prisma.ModuloWhereInput> | null
 }
 
 export type AulaOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   cursoId?: Prisma.SortOrder
+  moduloId?: Prisma.SortOrderInput | Prisma.SortOrder
   titulo?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   duracao?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -280,6 +290,7 @@ export type AulaOrderByWithRelationInput = {
   pdfUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   curso?: Prisma.CursoOrderByWithRelationInput
+  modulo?: Prisma.ModuloOrderByWithRelationInput
 }
 
 export type AulaWhereUniqueInput = Prisma.AtLeast<{
@@ -288,6 +299,7 @@ export type AulaWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AulaWhereInput[]
   NOT?: Prisma.AulaWhereInput | Prisma.AulaWhereInput[]
   cursoId?: Prisma.StringFilter<"Aula"> | string
+  moduloId?: Prisma.StringNullableFilter<"Aula"> | string | null
   titulo?: Prisma.StringFilter<"Aula"> | string
   tipo?: Prisma.EnumAulaTipoFilter<"Aula"> | $Enums.AulaTipo
   duracao?: Prisma.StringNullableFilter<"Aula"> | string | null
@@ -298,11 +310,13 @@ export type AulaWhereUniqueInput = Prisma.AtLeast<{
   pdfUrl?: Prisma.StringNullableFilter<"Aula"> | string | null
   created_at?: Prisma.DateTimeFilter<"Aula"> | Date | string
   curso?: Prisma.XOR<Prisma.CursoScalarRelationFilter, Prisma.CursoWhereInput>
+  modulo?: Prisma.XOR<Prisma.ModuloNullableScalarRelationFilter, Prisma.ModuloWhereInput> | null
 }, "id">
 
 export type AulaOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   cursoId?: Prisma.SortOrder
+  moduloId?: Prisma.SortOrderInput | Prisma.SortOrder
   titulo?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   duracao?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -325,6 +339,7 @@ export type AulaScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AulaScalarWhereWithAggregatesInput | Prisma.AulaScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Aula"> | string
   cursoId?: Prisma.StringWithAggregatesFilter<"Aula"> | string
+  moduloId?: Prisma.StringNullableWithAggregatesFilter<"Aula"> | string | null
   titulo?: Prisma.StringWithAggregatesFilter<"Aula"> | string
   tipo?: Prisma.EnumAulaTipoWithAggregatesFilter<"Aula"> | $Enums.AulaTipo
   duracao?: Prisma.StringNullableWithAggregatesFilter<"Aula"> | string | null
@@ -348,11 +363,13 @@ export type AulaCreateInput = {
   pdfUrl?: string | null
   created_at?: Date | string
   curso: Prisma.CursoCreateNestedOneWithoutAulasInput
+  modulo?: Prisma.ModuloCreateNestedOneWithoutAulasInput
 }
 
 export type AulaUncheckedCreateInput = {
   id?: string
   cursoId: string
+  moduloId?: string | null
   titulo: string
   tipo: $Enums.AulaTipo
   duracao?: string | null
@@ -376,11 +393,13 @@ export type AulaUpdateInput = {
   pdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   curso?: Prisma.CursoUpdateOneRequiredWithoutAulasNestedInput
+  modulo?: Prisma.ModuloUpdateOneWithoutAulasNestedInput
 }
 
 export type AulaUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cursoId?: Prisma.StringFieldUpdateOperationsInput | string
+  moduloId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   titulo?: Prisma.StringFieldUpdateOperationsInput | string
   tipo?: Prisma.EnumAulaTipoFieldUpdateOperationsInput | $Enums.AulaTipo
   duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -395,6 +414,7 @@ export type AulaUncheckedUpdateInput = {
 export type AulaCreateManyInput = {
   id?: string
   cursoId: string
+  moduloId?: string | null
   titulo: string
   tipo: $Enums.AulaTipo
   duracao?: string | null
@@ -422,6 +442,7 @@ export type AulaUpdateManyMutationInput = {
 export type AulaUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cursoId?: Prisma.StringFieldUpdateOperationsInput | string
+  moduloId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   titulo?: Prisma.StringFieldUpdateOperationsInput | string
   tipo?: Prisma.EnumAulaTipoFieldUpdateOperationsInput | $Enums.AulaTipo
   duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -446,6 +467,7 @@ export type AulaOrderByRelationAggregateInput = {
 export type AulaCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cursoId?: Prisma.SortOrder
+  moduloId?: Prisma.SortOrder
   titulo?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   duracao?: Prisma.SortOrder
@@ -464,6 +486,7 @@ export type AulaAvgOrderByAggregateInput = {
 export type AulaMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cursoId?: Prisma.SortOrder
+  moduloId?: Prisma.SortOrder
   titulo?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   duracao?: Prisma.SortOrder
@@ -478,6 +501,7 @@ export type AulaMaxOrderByAggregateInput = {
 export type AulaMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cursoId?: Prisma.SortOrder
+  moduloId?: Prisma.SortOrder
   titulo?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   duracao?: Prisma.SortOrder
@@ -535,6 +559,48 @@ export type AulaUncheckedUpdateManyWithoutCursoNestedInput = {
   deleteMany?: Prisma.AulaScalarWhereInput | Prisma.AulaScalarWhereInput[]
 }
 
+export type AulaCreateNestedManyWithoutModuloInput = {
+  create?: Prisma.XOR<Prisma.AulaCreateWithoutModuloInput, Prisma.AulaUncheckedCreateWithoutModuloInput> | Prisma.AulaCreateWithoutModuloInput[] | Prisma.AulaUncheckedCreateWithoutModuloInput[]
+  connectOrCreate?: Prisma.AulaCreateOrConnectWithoutModuloInput | Prisma.AulaCreateOrConnectWithoutModuloInput[]
+  createMany?: Prisma.AulaCreateManyModuloInputEnvelope
+  connect?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+}
+
+export type AulaUncheckedCreateNestedManyWithoutModuloInput = {
+  create?: Prisma.XOR<Prisma.AulaCreateWithoutModuloInput, Prisma.AulaUncheckedCreateWithoutModuloInput> | Prisma.AulaCreateWithoutModuloInput[] | Prisma.AulaUncheckedCreateWithoutModuloInput[]
+  connectOrCreate?: Prisma.AulaCreateOrConnectWithoutModuloInput | Prisma.AulaCreateOrConnectWithoutModuloInput[]
+  createMany?: Prisma.AulaCreateManyModuloInputEnvelope
+  connect?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+}
+
+export type AulaUpdateManyWithoutModuloNestedInput = {
+  create?: Prisma.XOR<Prisma.AulaCreateWithoutModuloInput, Prisma.AulaUncheckedCreateWithoutModuloInput> | Prisma.AulaCreateWithoutModuloInput[] | Prisma.AulaUncheckedCreateWithoutModuloInput[]
+  connectOrCreate?: Prisma.AulaCreateOrConnectWithoutModuloInput | Prisma.AulaCreateOrConnectWithoutModuloInput[]
+  upsert?: Prisma.AulaUpsertWithWhereUniqueWithoutModuloInput | Prisma.AulaUpsertWithWhereUniqueWithoutModuloInput[]
+  createMany?: Prisma.AulaCreateManyModuloInputEnvelope
+  set?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+  disconnect?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+  delete?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+  connect?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+  update?: Prisma.AulaUpdateWithWhereUniqueWithoutModuloInput | Prisma.AulaUpdateWithWhereUniqueWithoutModuloInput[]
+  updateMany?: Prisma.AulaUpdateManyWithWhereWithoutModuloInput | Prisma.AulaUpdateManyWithWhereWithoutModuloInput[]
+  deleteMany?: Prisma.AulaScalarWhereInput | Prisma.AulaScalarWhereInput[]
+}
+
+export type AulaUncheckedUpdateManyWithoutModuloNestedInput = {
+  create?: Prisma.XOR<Prisma.AulaCreateWithoutModuloInput, Prisma.AulaUncheckedCreateWithoutModuloInput> | Prisma.AulaCreateWithoutModuloInput[] | Prisma.AulaUncheckedCreateWithoutModuloInput[]
+  connectOrCreate?: Prisma.AulaCreateOrConnectWithoutModuloInput | Prisma.AulaCreateOrConnectWithoutModuloInput[]
+  upsert?: Prisma.AulaUpsertWithWhereUniqueWithoutModuloInput | Prisma.AulaUpsertWithWhereUniqueWithoutModuloInput[]
+  createMany?: Prisma.AulaCreateManyModuloInputEnvelope
+  set?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+  disconnect?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+  delete?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+  connect?: Prisma.AulaWhereUniqueInput | Prisma.AulaWhereUniqueInput[]
+  update?: Prisma.AulaUpdateWithWhereUniqueWithoutModuloInput | Prisma.AulaUpdateWithWhereUniqueWithoutModuloInput[]
+  updateMany?: Prisma.AulaUpdateManyWithWhereWithoutModuloInput | Prisma.AulaUpdateManyWithWhereWithoutModuloInput[]
+  deleteMany?: Prisma.AulaScalarWhereInput | Prisma.AulaScalarWhereInput[]
+}
+
 export type EnumAulaTipoFieldUpdateOperationsInput = {
   set?: $Enums.AulaTipo
 }
@@ -550,10 +616,12 @@ export type AulaCreateWithoutCursoInput = {
   videoLocal?: string | null
   pdfUrl?: string | null
   created_at?: Date | string
+  modulo?: Prisma.ModuloCreateNestedOneWithoutAulasInput
 }
 
 export type AulaUncheckedCreateWithoutCursoInput = {
   id?: string
+  moduloId?: string | null
   titulo: string
   tipo: $Enums.AulaTipo
   duracao?: string | null
@@ -597,6 +665,7 @@ export type AulaScalarWhereInput = {
   NOT?: Prisma.AulaScalarWhereInput | Prisma.AulaScalarWhereInput[]
   id?: Prisma.StringFilter<"Aula"> | string
   cursoId?: Prisma.StringFilter<"Aula"> | string
+  moduloId?: Prisma.StringNullableFilter<"Aula"> | string | null
   titulo?: Prisma.StringFilter<"Aula"> | string
   tipo?: Prisma.EnumAulaTipoFilter<"Aula"> | $Enums.AulaTipo
   duracao?: Prisma.StringNullableFilter<"Aula"> | string | null
@@ -608,8 +677,63 @@ export type AulaScalarWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Aula"> | Date | string
 }
 
+export type AulaCreateWithoutModuloInput = {
+  id?: string
+  titulo: string
+  tipo: $Enums.AulaTipo
+  duracao?: string | null
+  ordem: number
+  gratuito?: boolean
+  videoUrl?: string | null
+  videoLocal?: string | null
+  pdfUrl?: string | null
+  created_at?: Date | string
+  curso: Prisma.CursoCreateNestedOneWithoutAulasInput
+}
+
+export type AulaUncheckedCreateWithoutModuloInput = {
+  id?: string
+  cursoId: string
+  titulo: string
+  tipo: $Enums.AulaTipo
+  duracao?: string | null
+  ordem: number
+  gratuito?: boolean
+  videoUrl?: string | null
+  videoLocal?: string | null
+  pdfUrl?: string | null
+  created_at?: Date | string
+}
+
+export type AulaCreateOrConnectWithoutModuloInput = {
+  where: Prisma.AulaWhereUniqueInput
+  create: Prisma.XOR<Prisma.AulaCreateWithoutModuloInput, Prisma.AulaUncheckedCreateWithoutModuloInput>
+}
+
+export type AulaCreateManyModuloInputEnvelope = {
+  data: Prisma.AulaCreateManyModuloInput | Prisma.AulaCreateManyModuloInput[]
+  skipDuplicates?: boolean
+}
+
+export type AulaUpsertWithWhereUniqueWithoutModuloInput = {
+  where: Prisma.AulaWhereUniqueInput
+  update: Prisma.XOR<Prisma.AulaUpdateWithoutModuloInput, Prisma.AulaUncheckedUpdateWithoutModuloInput>
+  create: Prisma.XOR<Prisma.AulaCreateWithoutModuloInput, Prisma.AulaUncheckedCreateWithoutModuloInput>
+}
+
+export type AulaUpdateWithWhereUniqueWithoutModuloInput = {
+  where: Prisma.AulaWhereUniqueInput
+  data: Prisma.XOR<Prisma.AulaUpdateWithoutModuloInput, Prisma.AulaUncheckedUpdateWithoutModuloInput>
+}
+
+export type AulaUpdateManyWithWhereWithoutModuloInput = {
+  where: Prisma.AulaScalarWhereInput
+  data: Prisma.XOR<Prisma.AulaUpdateManyMutationInput, Prisma.AulaUncheckedUpdateManyWithoutModuloInput>
+}
+
 export type AulaCreateManyCursoInput = {
   id?: string
+  moduloId?: string | null
   titulo: string
   tipo: $Enums.AulaTipo
   duracao?: string | null
@@ -632,10 +756,12 @@ export type AulaUpdateWithoutCursoInput = {
   videoLocal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modulo?: Prisma.ModuloUpdateOneWithoutAulasNestedInput
 }
 
 export type AulaUncheckedUpdateWithoutCursoInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  moduloId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   titulo?: Prisma.StringFieldUpdateOperationsInput | string
   tipo?: Prisma.EnumAulaTipoFieldUpdateOperationsInput | $Enums.AulaTipo
   duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -649,6 +775,63 @@ export type AulaUncheckedUpdateWithoutCursoInput = {
 
 export type AulaUncheckedUpdateManyWithoutCursoInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  moduloId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titulo?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumAulaTipoFieldUpdateOperationsInput | $Enums.AulaTipo
+  duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ordem?: Prisma.IntFieldUpdateOperationsInput | number
+  gratuito?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoLocal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AulaCreateManyModuloInput = {
+  id?: string
+  cursoId: string
+  titulo: string
+  tipo: $Enums.AulaTipo
+  duracao?: string | null
+  ordem: number
+  gratuito?: boolean
+  videoUrl?: string | null
+  videoLocal?: string | null
+  pdfUrl?: string | null
+  created_at?: Date | string
+}
+
+export type AulaUpdateWithoutModuloInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  titulo?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumAulaTipoFieldUpdateOperationsInput | $Enums.AulaTipo
+  duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ordem?: Prisma.IntFieldUpdateOperationsInput | number
+  gratuito?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoLocal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  curso?: Prisma.CursoUpdateOneRequiredWithoutAulasNestedInput
+}
+
+export type AulaUncheckedUpdateWithoutModuloInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cursoId?: Prisma.StringFieldUpdateOperationsInput | string
+  titulo?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumAulaTipoFieldUpdateOperationsInput | $Enums.AulaTipo
+  duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ordem?: Prisma.IntFieldUpdateOperationsInput | number
+  gratuito?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoLocal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AulaUncheckedUpdateManyWithoutModuloInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cursoId?: Prisma.StringFieldUpdateOperationsInput | string
   titulo?: Prisma.StringFieldUpdateOperationsInput | string
   tipo?: Prisma.EnumAulaTipoFieldUpdateOperationsInput | $Enums.AulaTipo
   duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -665,6 +848,7 @@ export type AulaUncheckedUpdateManyWithoutCursoInput = {
 export type AulaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   cursoId?: boolean
+  moduloId?: boolean
   titulo?: boolean
   tipo?: boolean
   duracao?: boolean
@@ -675,11 +859,13 @@ export type AulaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   pdfUrl?: boolean
   created_at?: boolean
   curso?: boolean | Prisma.CursoDefaultArgs<ExtArgs>
+  modulo?: boolean | Prisma.Aula$moduloArgs<ExtArgs>
 }, ExtArgs["result"]["aula"]>
 
 export type AulaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   cursoId?: boolean
+  moduloId?: boolean
   titulo?: boolean
   tipo?: boolean
   duracao?: boolean
@@ -690,11 +876,13 @@ export type AulaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   pdfUrl?: boolean
   created_at?: boolean
   curso?: boolean | Prisma.CursoDefaultArgs<ExtArgs>
+  modulo?: boolean | Prisma.Aula$moduloArgs<ExtArgs>
 }, ExtArgs["result"]["aula"]>
 
 export type AulaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   cursoId?: boolean
+  moduloId?: boolean
   titulo?: boolean
   tipo?: boolean
   duracao?: boolean
@@ -705,11 +893,13 @@ export type AulaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   pdfUrl?: boolean
   created_at?: boolean
   curso?: boolean | Prisma.CursoDefaultArgs<ExtArgs>
+  modulo?: boolean | Prisma.Aula$moduloArgs<ExtArgs>
 }, ExtArgs["result"]["aula"]>
 
 export type AulaSelectScalar = {
   id?: boolean
   cursoId?: boolean
+  moduloId?: boolean
   titulo?: boolean
   tipo?: boolean
   duracao?: boolean
@@ -721,25 +911,30 @@ export type AulaSelectScalar = {
   created_at?: boolean
 }
 
-export type AulaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cursoId" | "titulo" | "tipo" | "duracao" | "ordem" | "gratuito" | "videoUrl" | "videoLocal" | "pdfUrl" | "created_at", ExtArgs["result"]["aula"]>
+export type AulaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cursoId" | "moduloId" | "titulo" | "tipo" | "duracao" | "ordem" | "gratuito" | "videoUrl" | "videoLocal" | "pdfUrl" | "created_at", ExtArgs["result"]["aula"]>
 export type AulaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   curso?: boolean | Prisma.CursoDefaultArgs<ExtArgs>
+  modulo?: boolean | Prisma.Aula$moduloArgs<ExtArgs>
 }
 export type AulaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   curso?: boolean | Prisma.CursoDefaultArgs<ExtArgs>
+  modulo?: boolean | Prisma.Aula$moduloArgs<ExtArgs>
 }
 export type AulaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   curso?: boolean | Prisma.CursoDefaultArgs<ExtArgs>
+  modulo?: boolean | Prisma.Aula$moduloArgs<ExtArgs>
 }
 
 export type $AulaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Aula"
   objects: {
     curso: Prisma.$CursoPayload<ExtArgs>
+    modulo: Prisma.$ModuloPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     cursoId: string
+    moduloId: string | null
     titulo: string
     tipo: $Enums.AulaTipo
     duracao: string | null
@@ -1144,6 +1339,7 @@ readonly fields: AulaFieldRefs;
 export interface Prisma__AulaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   curso<T extends Prisma.CursoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CursoDefaultArgs<ExtArgs>>): Prisma.Prisma__CursoClient<runtime.Types.Result.GetResult<Prisma.$CursoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  modulo<T extends Prisma.Aula$moduloArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Aula$moduloArgs<ExtArgs>>): Prisma.Prisma__ModuloClient<runtime.Types.Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1175,6 +1371,7 @@ export interface Prisma__AulaClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface AulaFieldRefs {
   readonly id: Prisma.FieldRef<"Aula", 'String'>
   readonly cursoId: Prisma.FieldRef<"Aula", 'String'>
+  readonly moduloId: Prisma.FieldRef<"Aula", 'String'>
   readonly titulo: Prisma.FieldRef<"Aula", 'String'>
   readonly tipo: Prisma.FieldRef<"Aula", 'AulaTipo'>
   readonly duracao: Prisma.FieldRef<"Aula", 'String'>
@@ -1577,6 +1774,25 @@ export type AulaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Aulas to delete.
    */
   limit?: number
+}
+
+/**
+ * Aula.modulo
+ */
+export type Aula$moduloArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Modulo
+   */
+  select?: Prisma.ModuloSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Modulo
+   */
+  omit?: Prisma.ModuloOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModuloInclude<ExtArgs> | null
+  where?: Prisma.ModuloWhereInput
 }
 
 /**

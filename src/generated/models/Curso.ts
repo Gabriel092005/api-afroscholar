@@ -366,6 +366,7 @@ export type CursoWhereInput = {
   bolsaId?: Prisma.StringNullableFilter<"Curso"> | string | null
   criadoPor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   bolsa?: Prisma.XOR<Prisma.BolsaNullableScalarRelationFilter, Prisma.BolsaWhereInput> | null
+  modulos?: Prisma.ModuloListRelationFilter
   aulas?: Prisma.AulaListRelationFilter
   pagamentos?: Prisma.CursoPagamentoListRelationFilter
   compras?: Prisma.CursoUsuarioListRelationFilter
@@ -396,6 +397,7 @@ export type CursoOrderByWithRelationInput = {
   bolsaId?: Prisma.SortOrderInput | Prisma.SortOrder
   criadoPor?: Prisma.UserOrderByWithRelationInput
   bolsa?: Prisma.BolsaOrderByWithRelationInput
+  modulos?: Prisma.ModuloOrderByRelationAggregateInput
   aulas?: Prisma.AulaOrderByRelationAggregateInput
   pagamentos?: Prisma.CursoPagamentoOrderByRelationAggregateInput
   compras?: Prisma.CursoUsuarioOrderByRelationAggregateInput
@@ -429,6 +431,7 @@ export type CursoWhereUniqueInput = Prisma.AtLeast<{
   bolsaId?: Prisma.StringNullableFilter<"Curso"> | string | null
   criadoPor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   bolsa?: Prisma.XOR<Prisma.BolsaNullableScalarRelationFilter, Prisma.BolsaWhereInput> | null
+  modulos?: Prisma.ModuloListRelationFilter
   aulas?: Prisma.AulaListRelationFilter
   pagamentos?: Prisma.CursoPagamentoListRelationFilter
   compras?: Prisma.CursoUsuarioListRelationFilter
@@ -515,6 +518,7 @@ export type CursoCreateInput = {
   updated_at?: Date | string
   criadoPor?: Prisma.UserCreateNestedOneWithoutCursosCriadosInput
   bolsa?: Prisma.BolsaCreateNestedOneWithoutCursosInput
+  modulos?: Prisma.ModuloCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioCreateNestedManyWithoutCursoInput
@@ -543,6 +547,7 @@ export type CursoUncheckedCreateInput = {
   updated_at?: Date | string
   criadoPorId?: string | null
   bolsaId?: string | null
+  modulos?: Prisma.ModuloUncheckedCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaUncheckedCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoUncheckedCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioUncheckedCreateNestedManyWithoutCursoInput
@@ -571,6 +576,7 @@ export type CursoUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPor?: Prisma.UserUpdateOneWithoutCursosCriadosNestedInput
   bolsa?: Prisma.BolsaUpdateOneWithoutCursosNestedInput
+  modulos?: Prisma.ModuloUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUpdateManyWithoutCursoNestedInput
@@ -599,6 +605,7 @@ export type CursoUncheckedUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bolsaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modulos?: Prisma.ModuloUncheckedUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUncheckedUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUncheckedUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUncheckedUpdateManyWithoutCursoNestedInput
@@ -878,6 +885,20 @@ export type EnumCursoStatusFieldUpdateOperationsInput = {
   set?: $Enums.CursoStatus
 }
 
+export type CursoCreateNestedOneWithoutModulosInput = {
+  create?: Prisma.XOR<Prisma.CursoCreateWithoutModulosInput, Prisma.CursoUncheckedCreateWithoutModulosInput>
+  connectOrCreate?: Prisma.CursoCreateOrConnectWithoutModulosInput
+  connect?: Prisma.CursoWhereUniqueInput
+}
+
+export type CursoUpdateOneRequiredWithoutModulosNestedInput = {
+  create?: Prisma.XOR<Prisma.CursoCreateWithoutModulosInput, Prisma.CursoUncheckedCreateWithoutModulosInput>
+  connectOrCreate?: Prisma.CursoCreateOrConnectWithoutModulosInput
+  upsert?: Prisma.CursoUpsertWithoutModulosInput
+  connect?: Prisma.CursoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CursoUpdateToOneWithWhereWithoutModulosInput, Prisma.CursoUpdateWithoutModulosInput>, Prisma.CursoUncheckedUpdateWithoutModulosInput>
+}
+
 export type CursoCreateNestedOneWithoutAulasInput = {
   create?: Prisma.XOR<Prisma.CursoCreateWithoutAulasInput, Prisma.CursoUncheckedCreateWithoutAulasInput>
   connectOrCreate?: Prisma.CursoCreateOrConnectWithoutAulasInput
@@ -942,6 +963,7 @@ export type CursoCreateWithoutCriadoPorInput = {
   created_at?: Date | string
   updated_at?: Date | string
   bolsa?: Prisma.BolsaCreateNestedOneWithoutCursosInput
+  modulos?: Prisma.ModuloCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioCreateNestedManyWithoutCursoInput
@@ -969,6 +991,7 @@ export type CursoUncheckedCreateWithoutCriadoPorInput = {
   created_at?: Date | string
   updated_at?: Date | string
   bolsaId?: string | null
+  modulos?: Prisma.ModuloUncheckedCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaUncheckedCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoUncheckedCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioUncheckedCreateNestedManyWithoutCursoInput
@@ -1050,6 +1073,7 @@ export type CursoCreateWithoutBolsaInput = {
   created_at?: Date | string
   updated_at?: Date | string
   criadoPor?: Prisma.UserCreateNestedOneWithoutCursosCriadosInput
+  modulos?: Prisma.ModuloCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioCreateNestedManyWithoutCursoInput
@@ -1077,6 +1101,7 @@ export type CursoUncheckedCreateWithoutBolsaInput = {
   created_at?: Date | string
   updated_at?: Date | string
   criadoPorId?: string | null
+  modulos?: Prisma.ModuloUncheckedCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaUncheckedCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoUncheckedCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioUncheckedCreateNestedManyWithoutCursoInput
@@ -1108,6 +1133,134 @@ export type CursoUpdateManyWithWhereWithoutBolsaInput = {
   data: Prisma.XOR<Prisma.CursoUpdateManyMutationInput, Prisma.CursoUncheckedUpdateManyWithoutBolsaInput>
 }
 
+export type CursoCreateWithoutModulosInput = {
+  id?: string
+  titulo: string
+  subtitulo?: string | null
+  categoria?: string | null
+  nivel?: string | null
+  duracao?: string | null
+  quantAulas?: number
+  estudantes?: number
+  rating?: number
+  preco: number
+  comissaoAfiliado?: number | null
+  idioma?: string | null
+  tags?: Prisma.CursoCreatetagsInput | string[]
+  descricao?: string | null
+  capaUrl?: string | null
+  status?: $Enums.CursoStatus
+  mentorNome?: string | null
+  mentorAvatar?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  criadoPor?: Prisma.UserCreateNestedOneWithoutCursosCriadosInput
+  bolsa?: Prisma.BolsaCreateNestedOneWithoutCursosInput
+  aulas?: Prisma.AulaCreateNestedManyWithoutCursoInput
+  pagamentos?: Prisma.CursoPagamentoCreateNestedManyWithoutCursoInput
+  compras?: Prisma.CursoUsuarioCreateNestedManyWithoutCursoInput
+}
+
+export type CursoUncheckedCreateWithoutModulosInput = {
+  id?: string
+  titulo: string
+  subtitulo?: string | null
+  categoria?: string | null
+  nivel?: string | null
+  duracao?: string | null
+  quantAulas?: number
+  estudantes?: number
+  rating?: number
+  preco: number
+  comissaoAfiliado?: number | null
+  idioma?: string | null
+  tags?: Prisma.CursoCreatetagsInput | string[]
+  descricao?: string | null
+  capaUrl?: string | null
+  status?: $Enums.CursoStatus
+  mentorNome?: string | null
+  mentorAvatar?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  criadoPorId?: string | null
+  bolsaId?: string | null
+  aulas?: Prisma.AulaUncheckedCreateNestedManyWithoutCursoInput
+  pagamentos?: Prisma.CursoPagamentoUncheckedCreateNestedManyWithoutCursoInput
+  compras?: Prisma.CursoUsuarioUncheckedCreateNestedManyWithoutCursoInput
+}
+
+export type CursoCreateOrConnectWithoutModulosInput = {
+  where: Prisma.CursoWhereUniqueInput
+  create: Prisma.XOR<Prisma.CursoCreateWithoutModulosInput, Prisma.CursoUncheckedCreateWithoutModulosInput>
+}
+
+export type CursoUpsertWithoutModulosInput = {
+  update: Prisma.XOR<Prisma.CursoUpdateWithoutModulosInput, Prisma.CursoUncheckedUpdateWithoutModulosInput>
+  create: Prisma.XOR<Prisma.CursoCreateWithoutModulosInput, Prisma.CursoUncheckedCreateWithoutModulosInput>
+  where?: Prisma.CursoWhereInput
+}
+
+export type CursoUpdateToOneWithWhereWithoutModulosInput = {
+  where?: Prisma.CursoWhereInput
+  data: Prisma.XOR<Prisma.CursoUpdateWithoutModulosInput, Prisma.CursoUncheckedUpdateWithoutModulosInput>
+}
+
+export type CursoUpdateWithoutModulosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  titulo?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitulo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nivel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantAulas?: Prisma.IntFieldUpdateOperationsInput | number
+  estudantes?: Prisma.IntFieldUpdateOperationsInput | number
+  rating?: Prisma.FloatFieldUpdateOperationsInput | number
+  preco?: Prisma.FloatFieldUpdateOperationsInput | number
+  comissaoAfiliado?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  idioma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.CursoUpdatetagsInput | string[]
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCursoStatusFieldUpdateOperationsInput | $Enums.CursoStatus
+  mentorNome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAvatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  criadoPor?: Prisma.UserUpdateOneWithoutCursosCriadosNestedInput
+  bolsa?: Prisma.BolsaUpdateOneWithoutCursosNestedInput
+  aulas?: Prisma.AulaUpdateManyWithoutCursoNestedInput
+  pagamentos?: Prisma.CursoPagamentoUpdateManyWithoutCursoNestedInput
+  compras?: Prisma.CursoUsuarioUpdateManyWithoutCursoNestedInput
+}
+
+export type CursoUncheckedUpdateWithoutModulosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  titulo?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitulo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nivel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duracao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantAulas?: Prisma.IntFieldUpdateOperationsInput | number
+  estudantes?: Prisma.IntFieldUpdateOperationsInput | number
+  rating?: Prisma.FloatFieldUpdateOperationsInput | number
+  preco?: Prisma.FloatFieldUpdateOperationsInput | number
+  comissaoAfiliado?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  idioma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.CursoUpdatetagsInput | string[]
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCursoStatusFieldUpdateOperationsInput | $Enums.CursoStatus
+  mentorNome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAvatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bolsaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aulas?: Prisma.AulaUncheckedUpdateManyWithoutCursoNestedInput
+  pagamentos?: Prisma.CursoPagamentoUncheckedUpdateManyWithoutCursoNestedInput
+  compras?: Prisma.CursoUsuarioUncheckedUpdateManyWithoutCursoNestedInput
+}
+
 export type CursoCreateWithoutAulasInput = {
   id?: string
   titulo: string
@@ -1131,6 +1284,7 @@ export type CursoCreateWithoutAulasInput = {
   updated_at?: Date | string
   criadoPor?: Prisma.UserCreateNestedOneWithoutCursosCriadosInput
   bolsa?: Prisma.BolsaCreateNestedOneWithoutCursosInput
+  modulos?: Prisma.ModuloCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioCreateNestedManyWithoutCursoInput
 }
@@ -1158,6 +1312,7 @@ export type CursoUncheckedCreateWithoutAulasInput = {
   updated_at?: Date | string
   criadoPorId?: string | null
   bolsaId?: string | null
+  modulos?: Prisma.ModuloUncheckedCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoUncheckedCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioUncheckedCreateNestedManyWithoutCursoInput
 }
@@ -1201,6 +1356,7 @@ export type CursoUpdateWithoutAulasInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPor?: Prisma.UserUpdateOneWithoutCursosCriadosNestedInput
   bolsa?: Prisma.BolsaUpdateOneWithoutCursosNestedInput
+  modulos?: Prisma.ModuloUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUpdateManyWithoutCursoNestedInput
 }
@@ -1228,6 +1384,7 @@ export type CursoUncheckedUpdateWithoutAulasInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bolsaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modulos?: Prisma.ModuloUncheckedUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUncheckedUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUncheckedUpdateManyWithoutCursoNestedInput
 }
@@ -1255,6 +1412,7 @@ export type CursoCreateWithoutPagamentosInput = {
   updated_at?: Date | string
   criadoPor?: Prisma.UserCreateNestedOneWithoutCursosCriadosInput
   bolsa?: Prisma.BolsaCreateNestedOneWithoutCursosInput
+  modulos?: Prisma.ModuloCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioCreateNestedManyWithoutCursoInput
 }
@@ -1282,6 +1440,7 @@ export type CursoUncheckedCreateWithoutPagamentosInput = {
   updated_at?: Date | string
   criadoPorId?: string | null
   bolsaId?: string | null
+  modulos?: Prisma.ModuloUncheckedCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaUncheckedCreateNestedManyWithoutCursoInput
   compras?: Prisma.CursoUsuarioUncheckedCreateNestedManyWithoutCursoInput
 }
@@ -1325,6 +1484,7 @@ export type CursoUpdateWithoutPagamentosInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPor?: Prisma.UserUpdateOneWithoutCursosCriadosNestedInput
   bolsa?: Prisma.BolsaUpdateOneWithoutCursosNestedInput
+  modulos?: Prisma.ModuloUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUpdateManyWithoutCursoNestedInput
 }
@@ -1352,6 +1512,7 @@ export type CursoUncheckedUpdateWithoutPagamentosInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bolsaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modulos?: Prisma.ModuloUncheckedUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUncheckedUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUncheckedUpdateManyWithoutCursoNestedInput
 }
@@ -1379,6 +1540,7 @@ export type CursoCreateWithoutComprasInput = {
   updated_at?: Date | string
   criadoPor?: Prisma.UserCreateNestedOneWithoutCursosCriadosInput
   bolsa?: Prisma.BolsaCreateNestedOneWithoutCursosInput
+  modulos?: Prisma.ModuloCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoCreateNestedManyWithoutCursoInput
 }
@@ -1406,6 +1568,7 @@ export type CursoUncheckedCreateWithoutComprasInput = {
   updated_at?: Date | string
   criadoPorId?: string | null
   bolsaId?: string | null
+  modulos?: Prisma.ModuloUncheckedCreateNestedManyWithoutCursoInput
   aulas?: Prisma.AulaUncheckedCreateNestedManyWithoutCursoInput
   pagamentos?: Prisma.CursoPagamentoUncheckedCreateNestedManyWithoutCursoInput
 }
@@ -1449,6 +1612,7 @@ export type CursoUpdateWithoutComprasInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPor?: Prisma.UserUpdateOneWithoutCursosCriadosNestedInput
   bolsa?: Prisma.BolsaUpdateOneWithoutCursosNestedInput
+  modulos?: Prisma.ModuloUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUpdateManyWithoutCursoNestedInput
 }
@@ -1476,6 +1640,7 @@ export type CursoUncheckedUpdateWithoutComprasInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bolsaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modulos?: Prisma.ModuloUncheckedUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUncheckedUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUncheckedUpdateManyWithoutCursoNestedInput
 }
@@ -1526,6 +1691,7 @@ export type CursoUpdateWithoutCriadoPorInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bolsa?: Prisma.BolsaUpdateOneWithoutCursosNestedInput
+  modulos?: Prisma.ModuloUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUpdateManyWithoutCursoNestedInput
@@ -1553,6 +1719,7 @@ export type CursoUncheckedUpdateWithoutCriadoPorInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bolsaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modulos?: Prisma.ModuloUncheckedUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUncheckedUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUncheckedUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUncheckedUpdateManyWithoutCursoNestedInput
@@ -1628,6 +1795,7 @@ export type CursoUpdateWithoutBolsaInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPor?: Prisma.UserUpdateOneWithoutCursosCriadosNestedInput
+  modulos?: Prisma.ModuloUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUpdateManyWithoutCursoNestedInput
@@ -1655,6 +1823,7 @@ export type CursoUncheckedUpdateWithoutBolsaInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modulos?: Prisma.ModuloUncheckedUpdateManyWithoutCursoNestedInput
   aulas?: Prisma.AulaUncheckedUpdateManyWithoutCursoNestedInput
   pagamentos?: Prisma.CursoPagamentoUncheckedUpdateManyWithoutCursoNestedInput
   compras?: Prisma.CursoUsuarioUncheckedUpdateManyWithoutCursoNestedInput
@@ -1690,12 +1859,14 @@ export type CursoUncheckedUpdateManyWithoutBolsaInput = {
  */
 
 export type CursoCountOutputType = {
+  modulos: number
   aulas: number
   pagamentos: number
   compras: number
 }
 
 export type CursoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  modulos?: boolean | CursoCountOutputTypeCountModulosArgs
   aulas?: boolean | CursoCountOutputTypeCountAulasArgs
   pagamentos?: boolean | CursoCountOutputTypeCountPagamentosArgs
   compras?: boolean | CursoCountOutputTypeCountComprasArgs
@@ -1709,6 +1880,13 @@ export type CursoCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
    * Select specific fields to fetch from the CursoCountOutputType
    */
   select?: Prisma.CursoCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CursoCountOutputType without action
+ */
+export type CursoCountOutputTypeCountModulosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ModuloWhereInput
 }
 
 /**
@@ -1758,6 +1936,7 @@ export type CursoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   bolsaId?: boolean
   criadoPor?: boolean | Prisma.Curso$criadoPorArgs<ExtArgs>
   bolsa?: boolean | Prisma.Curso$bolsaArgs<ExtArgs>
+  modulos?: boolean | Prisma.Curso$modulosArgs<ExtArgs>
   aulas?: boolean | Prisma.Curso$aulasArgs<ExtArgs>
   pagamentos?: boolean | Prisma.Curso$pagamentosArgs<ExtArgs>
   compras?: boolean | Prisma.Curso$comprasArgs<ExtArgs>
@@ -1847,6 +2026,7 @@ export type CursoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type CursoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   criadoPor?: boolean | Prisma.Curso$criadoPorArgs<ExtArgs>
   bolsa?: boolean | Prisma.Curso$bolsaArgs<ExtArgs>
+  modulos?: boolean | Prisma.Curso$modulosArgs<ExtArgs>
   aulas?: boolean | Prisma.Curso$aulasArgs<ExtArgs>
   pagamentos?: boolean | Prisma.Curso$pagamentosArgs<ExtArgs>
   compras?: boolean | Prisma.Curso$comprasArgs<ExtArgs>
@@ -1866,6 +2046,7 @@ export type $CursoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     criadoPor: Prisma.$UserPayload<ExtArgs> | null
     bolsa: Prisma.$BolsaPayload<ExtArgs> | null
+    modulos: Prisma.$ModuloPayload<ExtArgs>[]
     aulas: Prisma.$AulaPayload<ExtArgs>[]
     pagamentos: Prisma.$CursoPagamentoPayload<ExtArgs>[]
     compras: Prisma.$CursoUsuarioPayload<ExtArgs>[]
@@ -2289,6 +2470,7 @@ export interface Prisma__CursoClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   criadoPor<T extends Prisma.Curso$criadoPorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curso$criadoPorArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bolsa<T extends Prisma.Curso$bolsaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curso$bolsaArgs<ExtArgs>>): Prisma.Prisma__BolsaClient<runtime.Types.Result.GetResult<Prisma.$BolsaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  modulos<T extends Prisma.Curso$modulosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curso$modulosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aulas<T extends Prisma.Curso$aulasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curso$aulasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AulaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pagamentos<T extends Prisma.Curso$pagamentosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curso$pagamentosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CursoPagamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   compras<T extends Prisma.Curso$comprasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curso$comprasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CursoUsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2774,6 +2956,30 @@ export type Curso$bolsaArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   include?: Prisma.BolsaInclude<ExtArgs> | null
   where?: Prisma.BolsaWhereInput
+}
+
+/**
+ * Curso.modulos
+ */
+export type Curso$modulosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Modulo
+   */
+  select?: Prisma.ModuloSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Modulo
+   */
+  omit?: Prisma.ModuloOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModuloInclude<ExtArgs> | null
+  where?: Prisma.ModuloWhereInput
+  orderBy?: Prisma.ModuloOrderByWithRelationInput | Prisma.ModuloOrderByWithRelationInput[]
+  cursor?: Prisma.ModuloWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ModuloScalarFieldEnum | Prisma.ModuloScalarFieldEnum[]
 }
 
 /**

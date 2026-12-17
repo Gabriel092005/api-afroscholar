@@ -7,6 +7,7 @@ import { deleteCurso } from "./delete-curso-controller";
 import { publishCurso } from "./publish-curso-controller";
 import { addAula } from "./add-aula-controller";
 import { removeAula } from "./remove-aula-controller";
+import { createModulo, deleteModulo, moverAulaModulo, updateModulo } from "./modulos-controller";
 import { aderirCurso } from "./aderir-curso-controller";
 import { listMeusCursos } from "./list-meus-cursos-controller";
 import { listMeusPagamentos } from "./meus-pagamentos-controller";
@@ -34,6 +35,12 @@ export async function cursosRoutes(fastify: FastifyInstance) {
   // ── Nested routes ──
   fastify.post("/cursos/:cursoId/aulas", { onRequest: [verifyJWT, verifyUserRole("ADMIN", "GESTOR")] }, addAula);
   fastify.delete("/cursos/:cursoId/aulas/:aulaId", { onRequest: [verifyJWT, verifyUserRole("ADMIN", "GESTOR")] }, removeAula);
+  fastify.put("/cursos/:cursoId/aulas/:aulaId/modulo", { onRequest: [verifyJWT, verifyUserRole("ADMIN", "GESTOR")] }, moverAulaModulo);
+
+  // ── Módulos ──
+  fastify.post("/cursos/:cursoId/modulos", { onRequest: [verifyJWT, verifyUserRole("ADMIN", "GESTOR")] }, createModulo);
+  fastify.put("/cursos/:cursoId/modulos/:moduloId", { onRequest: [verifyJWT, verifyUserRole("ADMIN", "GESTOR")] }, updateModulo);
+  fastify.delete("/cursos/:cursoId/modulos/:moduloId", { onRequest: [verifyJWT, verifyUserRole("ADMIN", "GESTOR")] }, deleteModulo);
 
   // ── Admin-only payment routes ──
   fastify.get("/cursos/pagamentos", { onRequest: [verifyJWT, verifyUserRole("ADMIN", "GESTOR")] }, listPagamentos);

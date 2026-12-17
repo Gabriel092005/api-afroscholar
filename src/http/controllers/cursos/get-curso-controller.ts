@@ -16,6 +16,10 @@ export const getCurso = async (
           orderBy: { ordem: "asc" },
         },
         bolsa: { select: { id: true, titulo: true } },
+        modulos: {
+          orderBy: { ordem: "asc" },
+          select: { id: true, titulo: true, descricao: true, ordem: true },
+        },
       },
     });
 
@@ -50,12 +54,14 @@ export const getCurso = async (
       bolsa: curso.bolsa,
       created_at: curso.created_at,
       updated_at: curso.updated_at,
+      modulos: curso.modulos,
       aulas: curso.aulas.map((aula) => ({
         id: aula.id,
         titulo: aula.titulo,
         tipo: aula.tipo,
         duracao: aula.duracao,
         ordem: aula.ordem,
+        moduloId: aula.moduloId,
         gratuito: aula.gratuito,
         ...mediaDaAula(curso, aula),
         created_at: aula.created_at,

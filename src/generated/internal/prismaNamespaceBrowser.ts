@@ -72,6 +72,7 @@ export const ModelName = {
   BolsaInscricao: 'BolsaInscricao',
   BolsaInscricaoDocumento: 'BolsaInscricaoDocumento',
   Curso: 'Curso',
+  Modulo: 'Modulo',
   Aula: 'Aula',
   CursoPagamento: 'CursoPagamento',
   CursoUsuario: 'CursoUsuario',
@@ -499,9 +500,22 @@ export const CursoScalarFieldEnum = {
 export type CursoScalarFieldEnum = (typeof CursoScalarFieldEnum)[keyof typeof CursoScalarFieldEnum]
 
 
+export const ModuloScalarFieldEnum = {
+  id: 'id',
+  cursoId: 'cursoId',
+  titulo: 'titulo',
+  descricao: 'descricao',
+  ordem: 'ordem',
+  created_at: 'created_at'
+} as const
+
+export type ModuloScalarFieldEnum = (typeof ModuloScalarFieldEnum)[keyof typeof ModuloScalarFieldEnum]
+
+
 export const AulaScalarFieldEnum = {
   id: 'id',
   cursoId: 'cursoId',
+  moduloId: 'moduloId',
   titulo: 'titulo',
   tipo: 'tipo',
   duracao: 'duracao',

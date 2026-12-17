@@ -11,6 +11,7 @@ const addAulaSchema = z.object({
   videoUrl: z.string().optional(),
   videoLocal: z.string().optional(),
   pdfUrl: z.string().optional(),
+  moduloId: z.string().uuid().optional().nullable(),
 });
 
 export const addAula = async (
@@ -33,6 +34,19 @@ export const addAula = async (
       });
     }
 
+    if (body.moduloId) {
+      const modulo = await prisma.modulo.findFirst({
+        where: { id: body.moduloId, cursoId },
+        select: { id: true },
+      });
+      if (!modulo) {
+        return res.status(400).send({
+          error: "Bad Request",
+          message: "O módulo não pertence a este curso.",
+        });
+      }
+    }
+
     const maxOrdem = existingCurso.aulas.reduce(
       (max, a) => Math.max(max, a.ordem),
       0
@@ -49,6 +63,7 @@ export const addAula = async (
         videoLocal: body.videoLocal,
         pdfUrl: body.pdfUrl,
         cursoId,
+        moduloId: body.moduloId || null,
       },
     });
 

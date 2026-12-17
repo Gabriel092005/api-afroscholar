@@ -133,6 +133,11 @@ export type BolsaInscricaoDocumento = Prisma.BolsaInscricaoDocumentoModel
  */
 export type Curso = Prisma.CursoModel
 /**
+ * Model Modulo
+ * Agrupa as aulas de um curso. Uma aula sem módulo aparece em "Outras aulas".
+ */
+export type Modulo = Prisma.ModuloModel
+/**
  * Model Aula
  * 
  */

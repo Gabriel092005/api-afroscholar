@@ -630,14 +630,31 @@ model Curso {
   bolsaId String?
   bolsa   Bolsa?  @relation(fields: [bolsaId], references: [id])
 
+  modulos    Modulo[]
   aulas      Aula[]
   pagamentos CursoPagamento[]
   compras    CursoUsuario[]
 }
 
+/// Agrupa as aulas de um curso. Uma aula sem módulo aparece em "Outras aulas".
+model Modulo {
+  id         String   @id @default(uuid())
+  cursoId    String
+  titulo     String
+  descricao  String?
+  ordem      Int
+  created_at DateTime @default(now())
+
+  curso Curso  @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+  aulas Aula[]
+
+  @@index([cursoId])
+}
+
 model Aula {
   id         String   @id @default(uuid())
   cursoId    String
+  moduloId   String?
   titulo     String
   tipo       AulaTipo
   duracao    String?
@@ -648,7 +665,10 @@ model Aula {
   pdfUrl     String?
   created_at DateTime @default(now())
 
-  curso Curso @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+  curso  Curso   @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+  modulo Modulo? @relation(fields: [moduloId], references: [id], onDelete: SetNull)
+
+  @@index([moduloId])
 }
 
 model CursoPagamento {

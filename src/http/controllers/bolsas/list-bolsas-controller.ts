@@ -7,7 +7,10 @@ export const listBolsas = async (
   res: FastifyReply
 ) => {
   try {
-    const { search, categoria, nivel, status, ocultarMinhas, page = "1", limit = "10" } = req.query as any;
+    const { search, categoria, nivel, status, ocultarMinhas, page = "1", limit } = req.query as any;
+    // Sem `limit`, devolve todas as bolsas.
+    const take = limit ? Math.max(1, parseInt(limit) || 1) : undefined;
+    const pagina = Math.max(1, parseInt(page) || 1);
 
     const where: any = {};
 
@@ -33,14 +36,14 @@ export const listBolsas = async (
     if (status) where.status = status;
     else where.status = { not: "INATIVA" };
 
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const skip = take ? (pagina - 1) * take : undefined;
 
     const [bolsas, total] = await Promise.all([
       prisma.bolsa.findMany({
         where,
         orderBy: { created_at: "desc" },
         skip,
-        take: parseInt(limit),
+        take,
       }),
       prisma.bolsa.count({ where }),
     ]);
@@ -49,9 +52,9 @@ export const listBolsas = async (
       data: bolsas,
       meta: {
         total,
-        page: parseInt(page),
-        limit: parseInt(limit),
-        totalPages: Math.ceil(total / parseInt(limit)),
+        page: take ? pagina : 1,
+        limit: take ?? total,
+        totalPages: take ? Math.ceil(total / take) : 1,
       },
     });
   } catch (error) {

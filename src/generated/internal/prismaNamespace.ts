@@ -413,6 +413,7 @@ export const ModelName = {
   BolsaInscricao: 'BolsaInscricao',
   BolsaInscricaoDocumento: 'BolsaInscricaoDocumento',
   Curso: 'Curso',
+  Modulo: 'Modulo',
   Aula: 'Aula',
   CursoPagamento: 'CursoPagamento',
   CursoUsuario: 'CursoUsuario',
@@ -467,7 +468,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "notification" | "usuario" | "notificacao" | "empresa" | "departamento" | "bot" | "botAsset" | "botEmpresa" | "folhaBot" | "transacao" | "arquivo" | "assinatura" | "carrinhoItem" | "feedback" | "mensagem" | "setting" | "whatBotCanDo" | "whatBotCanNotDo" | "bolsa" | "bolsaInscricao" | "bolsaInscricaoDocumento" | "curso" | "aula" | "cursoPagamento" | "cursoUsuario" | "documento" | "documentoCompra" | "depoimento" | "novidade" | "novidadeInscricao" | "novidadeInscricaoDocumento" | "anexo" | "perfilAcademico" | "analiseDocumento" | "community" | "communityMember" | "communityMessage" | "aulaOnline" | "aulaOnlineParticipante" | "mentoria" | "mentoriaAcesso" | "mentoriaInscricao" | "communityQuestion" | "communityAnswer" | "homeBanner" | "mapaGlobal" | "atividade" | "analiseTipoDocumento" | "analisePedido" | "afiliadoLink" | "afiliadoComissao" | "afiliadoSaque" | "pagamentoMomenu" | "emailFunil" | "lead" | "leadInteracao" | "conversa" | "mensagemConversa" | "videoExplicativo" | "membroSocial" | "cupom"
+    modelProps: "user" | "notification" | "usuario" | "notificacao" | "empresa" | "departamento" | "bot" | "botAsset" | "botEmpresa" | "folhaBot" | "transacao" | "arquivo" | "assinatura" | "carrinhoItem" | "feedback" | "mensagem" | "setting" | "whatBotCanDo" | "whatBotCanNotDo" | "bolsa" | "bolsaInscricao" | "bolsaInscricaoDocumento" | "curso" | "modulo" | "aula" | "cursoPagamento" | "cursoUsuario" | "documento" | "documentoCompra" | "depoimento" | "novidade" | "novidadeInscricao" | "novidadeInscricaoDocumento" | "anexo" | "perfilAcademico" | "analiseDocumento" | "community" | "communityMember" | "communityMessage" | "aulaOnline" | "aulaOnlineParticipante" | "mentoria" | "mentoriaAcesso" | "mentoriaInscricao" | "communityQuestion" | "communityAnswer" | "homeBanner" | "mapaGlobal" | "atividade" | "analiseTipoDocumento" | "analisePedido" | "afiliadoLink" | "afiliadoComissao" | "afiliadoSaque" | "pagamentoMomenu" | "emailFunil" | "lead" | "leadInteracao" | "conversa" | "mensagemConversa" | "videoExplicativo" | "membroSocial" | "cupom"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2170,6 +2171,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CursoCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CursoCountAggregateOutputType> | number
+        }
+      }
+    }
+    Modulo: {
+      payload: Prisma.$ModuloPayload<ExtArgs>
+      fields: Prisma.ModuloFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModuloFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModuloFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>
+        }
+        findFirst: {
+          args: Prisma.ModuloFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModuloFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>
+        }
+        findMany: {
+          args: Prisma.ModuloFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>[]
+        }
+        create: {
+          args: Prisma.ModuloCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>
+        }
+        createMany: {
+          args: Prisma.ModuloCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ModuloCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>[]
+        }
+        delete: {
+          args: Prisma.ModuloDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>
+        }
+        update: {
+          args: Prisma.ModuloUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>
+        }
+        deleteMany: {
+          args: Prisma.ModuloDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModuloUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ModuloUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>[]
+        }
+        upsert: {
+          args: Prisma.ModuloUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuloPayload>
+        }
+        aggregate: {
+          args: Prisma.ModuloAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModulo>
+        }
+        groupBy: {
+          args: Prisma.ModuloGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModuloGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModuloCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModuloCountAggregateOutputType> | number
         }
       }
     }
@@ -5468,9 +5543,22 @@ export const CursoScalarFieldEnum = {
 export type CursoScalarFieldEnum = (typeof CursoScalarFieldEnum)[keyof typeof CursoScalarFieldEnum]
 
 
+export const ModuloScalarFieldEnum = {
+  id: 'id',
+  cursoId: 'cursoId',
+  titulo: 'titulo',
+  descricao: 'descricao',
+  ordem: 'ordem',
+  created_at: 'created_at'
+} as const
+
+export type ModuloScalarFieldEnum = (typeof ModuloScalarFieldEnum)[keyof typeof ModuloScalarFieldEnum]
+
+
 export const AulaScalarFieldEnum = {
   id: 'id',
   cursoId: 'cursoId',
+  moduloId: 'moduloId',
   titulo: 'titulo',
   tipo: 'tipo',
   duracao: 'duracao',
@@ -6673,6 +6761,7 @@ export type GlobalOmitConfig = {
   bolsaInscricao?: Prisma.BolsaInscricaoOmit
   bolsaInscricaoDocumento?: Prisma.BolsaInscricaoDocumentoOmit
   curso?: Prisma.CursoOmit
+  modulo?: Prisma.ModuloOmit
   aula?: Prisma.AulaOmit
   cursoPagamento?: Prisma.CursoPagamentoOmit
   cursoUsuario?: Prisma.CursoUsuarioOmit

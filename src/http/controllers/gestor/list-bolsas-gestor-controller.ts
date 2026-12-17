@@ -5,7 +5,10 @@ import { FastifyReply, FastifyRequest } from "fastify";
 export const listMinhasBolsas = async (req: FastifyRequest, res: FastifyReply) => {
   try {
     const userId = req.user.sub;
-    const { search, status, page = "1", limit = "20" } = req.query as any;
+    const { search, status, page = "1", limit } = req.query as any;
+    // Sem `limit`, devolve todas as bolsas.
+    const take = limit ? Math.max(1, parseInt(limit) || 1) : undefined;
+    const pagina = Math.max(1, parseInt(page) || 1);
 
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -24,14 +27,14 @@ export const listMinhasBolsas = async (req: FastifyRequest, res: FastifyReply) =
 
     if (status && status !== "TODAS") where.status = status;
 
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const skip = take ? (pagina - 1) * take : undefined;
 
     const [bolsas, total] = await Promise.all([
       prisma.bolsa.findMany({
         where,
         orderBy: { created_at: "desc" },
         skip,
-        take: parseInt(limit),
+        take,
         include: {
           _count: { select: { inscricoes: true } },
         },
@@ -46,9 +49,9 @@ export const listMinhasBolsas = async (req: FastifyRequest, res: FastifyReply) =
       data: bolsas.map((bolsa) => ({ ...bolsa, faturado: faturadoPorBolsa.get(bolsa.id) ?? 0 })),
       meta: {
         total,
-        page: parseInt(page),
-        limit: parseInt(limit),
-        totalPages: Math.ceil(total / parseInt(limit)),
+        page: take ? pagina : 1,
+        limit: take ?? total,
+        totalPages: take ? Math.ceil(total / take) : 1,
       },
     });
   } catch (error) {
